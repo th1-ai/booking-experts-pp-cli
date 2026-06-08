@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "booking-experts-pp-mcp",
+  "display_name": "Booking Experts",
+  "version": "0.0.0",
+  "description": "This API is an interface for querying information from and enacting change inside a Booking Experts administration.",
+  "author": {
+    "name": "CLI Printing Press"
+  },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/booking-experts-pp-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/bin/booking-experts-pp-mcp",
+      "args": [],
+      "env": {
+        "BOOKING_EXPERTS_API_KEY": "${user_config.booking_experts_api_key}"
+      }
+    }
+  },
+  "user_config": {
+    "booking_experts_api_key": {
+      "type": "string",
+      "title": "BOOKING_EXPERTS_API_KEY",
+      "description": "Sets BOOKING_EXPERTS_API_KEY for the Booking Experts MCP server.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  }
+}

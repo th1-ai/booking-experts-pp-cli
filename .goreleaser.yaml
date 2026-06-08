@@ -1,0 +1,51 @@
+version: 2
+project_name: booking-experts-pp-cli
+changelog:
+  disable: true
+builds:
+  - id: booking-experts-pp-cli
+    main: ./cmd/booking-experts-pp-cli
+    binary: booking-experts-pp-cli
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X booking-experts-pp-cli/internal/cli.version={{ .Version }}
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+  - id: booking-experts-pp-mcp
+    main: ./cmd/booking-experts-pp-mcp
+    binary: booking-experts-pp-mcp
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+checksum:
+  name_template: checksums.txt
+brews:
+  - name: booking-experts-pp-cli
+    repository:
+      owner: piersthackray
+      name: homebrew-tap
+    homepage: "https://github.com/piersthackray/booking-experts-pp-cli"
+    description: "This API is an interface for querying information from and enacting change inside a Booking Experts administration."
+    install: |
+      bin.install "booking-experts-pp-cli"
+      bin.install "booking-experts-pp-mcp"
